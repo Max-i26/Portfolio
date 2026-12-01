@@ -88,6 +88,18 @@ export interface ProjectItem {
   keyHighlights: string[];
 }
 
+export interface GitHubRepoItem {
+  id: string;
+  name: string;
+  title: string;
+  category: 'AI & Agents' | 'Computer Vision' | 'Data & ML' | 'Full-Stack & Systems';
+  description: string;
+  language: string;
+  stack: string[];
+  github: string;
+  highlight?: string;
+}
+
 export interface PortfolioData {
   personal: PersonalInfo;
   socials: SocialLinks;
@@ -95,6 +107,7 @@ export interface PortfolioData {
   leadership: LeadershipItem[];
   awards: AwardItem[];
   projects: ProjectItem[];
+  otherGithubProjects: GitHubRepoItem[];
 }
 
 export const portfolioData: PortfolioData = {
@@ -173,27 +186,27 @@ export const portfolioData: PortfolioData = {
   techStack: [
     {
       category: "Programming & Databases",
-      items: ["Python", "SQL", "PHP", "TypeScript", "JavaScript", "MySQL", "PostgreSQL", "h5py"]
+      items: ["Python", "SQL", "PHP", "TypeScript", "JavaScript", "SQLite FTS5", "MySQL", "PostgreSQL", "h5py"]
     },
     {
       category: "Machine Learning & Deep Learning",
-      items: ["Scikit-learn", "PyTorch", "Deep Learning", "WeightedTrainer", "Label Smoothing", "Hyperparameter Tuning"]
+      items: ["Scikit-learn", "XGBoost", "PyTorch", "Deep Learning", "SMOTE", "WeightedTrainer", "Label Smoothing", "Hyperparameter Tuning"]
     },
     {
-      category: "NLP & Generative AI",
-      items: ["Hugging Face", "Transformers", "BERT", "DistilBERT", "TF-IDF + Logistic Regression", "Google Generative AI"]
+      category: "Agentic AI, RAG & NLP",
+      items: ["LangChain", "LangGraph", "FAISS", "BM25 / RRF", "Hugging Face", "BERT", "DistilBERT", "Claude API", "Google Generative AI"]
     },
     {
       category: "Computer Vision & Sensing",
-      items: ["OpenCV", "Facial Image Processing", "Deep Learning Emotion Models", "HDF5 Model Weights"]
+      items: ["OpenCV", "MediaPipe", "CNNs", "Facial Emotion Detection", "Hand Gesture HCI", "HDF5 Model Weights"]
     },
     {
       category: "Data Science & Visualizations",
       items: ["Pandas", "NumPy", "Plotly", "Matplotlib", "Seaborn", "Statistical Workflows", "Telemetry Analytics"]
     },
     {
-      category: "Data Engineering, Testing & Tools",
-      items: ["FastAPI", "Batch Processing", "Data Auditing", "Pytest", "Streamlit", "Git / GitHub", "VS Code", "Jupyter"]
+      category: "Cloud, Data Engineering & Tools",
+      items: ["AWS (S3, Lambda, Glue, Athena)", "FastAPI", "Batch Processing", "Data Auditing", "Pytest", "Streamlit", "Git / GitHub", "Jupyter"]
     }
   ],
 
@@ -286,6 +299,51 @@ export const portfolioData: PortfolioData = {
   projects: [
     {
       id: 1,
+      name: "Catalist — MeetingOS",
+      tagline: "Evidence-Grounded Agentic Meeting Intelligence",
+      description: "Autonomous meeting intelligence engine engineered for the Catalist Agentic AI assessment to retrieve, synthesize, and audit historical decisions across 138 multi-team meeting transcripts (48,148 speaker turns) with zero cross-team leakage.",
+      stack: ["Python", "SQLite FTS5", "FAISS", "Reciprocal Rank Fusion", "Claude Haiku 4.5", "all-MiniLM-L6-v2", "Pytest"],
+      image: "/images/catalist-meetingos.png",
+      github: "https://github.com/Max-i26/Catlist_Media",
+      live: null,
+      keyHighlights: [
+        "5-layer Source-of-Truth architecture with 35 team-isolated FAISS indexes & FTS5 BM25 via RRF (100% Recall@10, 0.698 MRR, 0.0% leakage)",
+        "Event-sourced decision & action memory paired with deterministic verbatim citation verification (100% pass across 135 eval questions, 291 citations)",
+        "Bounded FSM orchestrator with SQLite checkpointing & coverage-aware planning preventing partial-history hallucinations"
+      ]
+    },
+    {
+      id: 2,
+      name: "Academic-Agent",
+      tagline: "Locally Hosted Grounded Academic RAG & Citation System",
+      description: "Locally hosted, domain-specific AI agent transforming university lecture PDFs into an interactive academic knowledge assistant with layout-aware parsing, hybrid RRF retrieval, and strict policy-verified page-level citations.",
+      stack: ["Python", "PyMuPDF", "FAISS", "BGE-small", "BM25 / RRF", "Pydantic", "Ollama", "Pytest"],
+      image: "/images/academic-agent.png",
+      github: "https://github.com/Max-i26/Academic-Agent",
+      live: null,
+      keyHighlights: [
+        "Staged PyMuPDF layout & table extraction with conservative cleaning and structure-aware recursive chunking across 237+ lecture pages",
+        "Hybrid dense (BGE-small) + sparse BM25 retrieval fused via Reciprocal Rank Fusion (RRF) and cross-encoder reranking",
+        "Anti-hallucination EvidenceContextBuilder, CitationValidator & 6-outcome AnswerPolicyValidator backed by 471+ automated tests"
+      ]
+    },
+    {
+      id: 3,
+      name: "AWS Customer Churn Prediction",
+      tagline: "End-to-End Cloud Data Science & Retention Analytics Pipeline",
+      description: "Serverless AWS cloud data pipeline and predictive churn modeling solution analyzing 7,043 telecom customer records to identify attrition drivers, score at-risk accounts, and deliver actionable Athena SQL retention insights.",
+      stack: ["AWS S3", "AWS Lambda", "AWS Glue", "AWS Athena", "CloudWatch", "Python", "XGBoost", "Scikit-learn", "SMOTE"],
+      image: "/images/aws-churn-prediction.png",
+      github: "https://github.com/sankajithdjinasena/AWS_Project_Team_07",
+      live: null,
+      keyHighlights: [
+        "Event-driven AWS pipeline (S3, Lambda, CloudWatch, Glue & Athena) governed with SSE-S3 encryption, least-privilege IAM & Free Tier budget controls",
+        "Focal Loss XGBoost (80.21% Recall, 0.8468 ROC-AUC) & SMOTE Random Forest (76.51% Accuracy) engineered for imbalanced churn detection",
+        "Serverless Athena SQL analytics identifying $139,130.85 monthly churn revenue exposure and targeted retention levers"
+      ]
+    },
+    {
+      id: 4,
       name: "CareerCompass AI",
       tagline: "Multi-Agent AI Career Coaching & Skill Gap Analysis System",
       description: "Developed an autonomous multi-agent career navigation platform utilizing LLMs and NLP to analyze resumes, identify industry skill gaps, conduct interactive mock interviews, and dynamically generate personalized learning roadmaps.",
@@ -300,7 +358,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 2,
+      id: 5,
       name: "NEXLAB",
       tagline: "Intelligent University Resource Allocation & Predictive Analytics",
       description: "Developed a smart university resource management system that automates lab and equipment bookings using priority-based allocation, conflict resolution, and predictive demand analytics.",
@@ -315,7 +373,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 3,
+      id: 6,
       name: "F1 Super Intelligence System",
       tagline: "Data Analytics & Precomputation Pipeline",
       description: "Developed a batch-processing pipeline to aggregate and cache Formula 1 telemetry datasets, supporting sub-second rendering for interactive analytical dashboards.",
@@ -330,7 +388,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 4,
+      id: 7,
       name: "Image-Based Emotion Detection",
       tagline: "Computer Vision & Deep Learning Emotion Recognition",
       description: "Developed a computer vision-based emotion recognition system utilizing OpenCV for facial image processing and deep learning models to recognize multiple human emotional expressions.",
@@ -345,7 +403,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 5,
+      id: 8,
       name: "BEE — Hand Gesture-Controlled System Interface",
       tagline: "Touchless Human-Computer Interaction & Real-Time Computer Vision",
       description: "Built a touchless human-computer interaction (HCI) interface using MediaPipe Hands and OpenCV, tracking 21 3D hand landmarks from live webcam streams at 30+ FPS with <20ms latency to control desktop navigation and application workflows.",
@@ -360,7 +418,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 6,
+      id: 9,
       name: "Friday",
       tagline: "Automated Machine Learning Pipeline",
       description: "Developed an automated machine learning pipeline with a FastAPI backend to support data-driven predictive modelling, automated preprocessing, and generative insights.",
@@ -375,7 +433,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 7,
+      id: 10,
       name: "NLP-Based Emotion Detection Pipeline",
       tagline: "Transformer Architectures & Imbalance Handling",
       description: "Developed an end-to-end NLP pipeline for text classification, implementing a baseline TF-IDF + Logistic Regression model alongside advanced transformer architectures (BERT, DistilBERT).",
@@ -388,6 +446,157 @@ export const portfolioData: PortfolioData = {
         "Advanced class imbalance mitigation with custom WeightedTrainer, class weights, and label smoothing",
         "Rigorous unseen test evaluation with Precision, Recall, Macro F1, and Weighted F1 metrics"
       ]
+    }
+  ],
+
+  otherGithubProjects: [
+    {
+      id: "syndicate-datastrom",
+      name: "Syndicate_DataStrom",
+      title: "Syndicate DataStorm — Lakehouse & Demand Forecasting",
+      category: "Data & ML",
+      description: "Medallion Lakehouse ETL pipeline (Bronze–Silver–Gold) with automated data quality gates, dead-letter quarantine, and OpenStreetMap POI geospatial feature engineering predicting monthly demand across 20,000+ retail outlets.",
+      language: "Python",
+      stack: ["Python", "Medallion Architecture", "PySpark", "Pandas", "OpenStreetMap API", "Data Quality"],
+      github: "https://github.com/Max-i26/Syndicate_DataStrom",
+      highlight: "Data Storm v7.0"
+    },
+    {
+      id: "traffic-analysis",
+      name: "Traffic-Analysis",
+      title: "Traffic Intelligence — Multi-Model Computer Vision",
+      category: "Computer Vision",
+      description: "Deep neural network traffic scene understanding pipeline combining custom CNNs, UNet road segmentation, and FCOS object detectors trained on BDD100K and DETRAC benchmarks with real-time inference tracking.",
+      language: "Python",
+      stack: ["Python", "PyTorch", "FCOS", "UNet", "CNN", "OpenCV"],
+      github: "https://github.com/Max-i26/Traffic-Analysis",
+      highlight: "CV & Deep Learning"
+    },
+    {
+      id: "resqcity-codearena",
+      name: "Code-Arena-Disaster-Com-",
+      title: "ResQCity — Hybrid AI Disaster & Hazard Response",
+      category: "AI & Agents",
+      description: "End-to-end 6-stage urban flood & road hazard orchestration platform processing citizen reports and weather telemetry through a 5-check hybrid verification engine (2 deterministic + 3 AI checks) across 4 operational portals.",
+      language: "TypeScript",
+      stack: ["TypeScript", "React", "Node.js", "Hybrid AI Engine", "SQL"],
+      github: "https://github.com/Max-i26/Code-Arena-Disaster-Com-",
+      highlight: "CodeArena '26 Finalist"
+    },
+    {
+      id: "reality-spec",
+      name: "Reality-Spec",
+      title: "Reality-Spec — Neural AR & Computer Vision Privacy",
+      category: "Computer Vision",
+      description: "Real-time webcam privacy & AR suite featuring neural selfie segmentation for a full-body invisibility cloak, dual-hand gesture-resizable privacy portals, virtual backgrounds, and virtual camera loopback.",
+      language: "Python / JS",
+      stack: ["Python", "OpenCV", "MediaPipe", "Three.js", "Streamlit", "Vite"],
+      github: "https://github.com/Max-i26/Reality-Spec",
+      highlight: "Real-Time AR"
+    },
+    {
+      id: "air-painter",
+      name: "Air-Painter",
+      title: "Air Painter — Touchless Gesture Canvas",
+      category: "Computer Vision",
+      description: "Touchless digital painting studio using 21-point MediaPipe hand tracking and OpenCV with normal, spray, calligraphy, and neon glow brushes, pinch brush-sizing, 20-step undo/redo, and PNG export.",
+      language: "Python",
+      stack: ["Python", "OpenCV", "MediaPipe", "NumPy", "Pillow"],
+      github: "https://github.com/Max-i26/Air-Painter",
+      highlight: "60 FPS HCI"
+    },
+    {
+      id: "f1-analytics",
+      name: "f1-analytics",
+      title: "F1 Analytics — Bahrain GP 2024 Momentum Engine",
+      category: "Data & ML",
+      description: "Interactive Formula 1 telemetry storytelling dashboard powered by the FastF1 API featuring rolling 5-lap momentum scoring, tire compound stint timelines, position evolution charts, and pace heatmaps.",
+      language: "Python",
+      stack: ["Python", "FastF1", "Streamlit", "Pandas", "Seaborn"],
+      github: "https://github.com/Max-i26/f1-analytics",
+      highlight: "Race Storytelling"
+    },
+    {
+      id: "stealthdrop",
+      name: "StealthDrop",
+      title: "StealthDrop — Encrypted QR Secret Delivery",
+      category: "Full-Stack & Systems",
+      description: "Zero-trust secret message delivery web application supporting binary/octal/decimal/hex encoding, 15-character per-message password encryption, decoy QR delivery, and 3-attempt auto-destruction.",
+      language: "TypeScript",
+      stack: ["TypeScript", "React", "Tailwind CSS", "Vite", "Encryption"],
+      github: "https://github.com/Max-i26/StealthDrop",
+      highlight: "Security Tool"
+    },
+    {
+      id: "health-analytics",
+      name: "Health-Analytics",
+      title: "Health Analytics — ML Risk Prediction",
+      category: "Data & ML",
+      description: "Supervised machine learning pipeline exploring clinical patient indicators, feature correlations, and predictive classification models for early health risk stratification.",
+      language: "Jupyter Notebook",
+      stack: ["Python", "Scikit-learn", "Pandas", "EDA", "Classification"],
+      github: "https://github.com/Max-i26/Health-Analytics",
+      highlight: "Risk Modeling"
+    },
+    {
+      id: "digital-habit-model",
+      name: "Digital_Habit_Model",
+      title: "Digital Habit Model — Behavioral Prediction",
+      category: "Data & ML",
+      description: "Behavioral data science notebook analyzing digital screen-time habits, feature engineering, and predictive modeling on lifestyle telemetry datasets.",
+      language: "Jupyter Notebook",
+      stack: ["Python", "Pandas", "Scikit-learn", "Jupyter"],
+      github: "https://github.com/Max-i26/Digital_Habit_Model"
+    },
+    {
+      id: "iphone-sales-analysis",
+      name: "iphone_sales_Analysis",
+      title: "Global iPhone Sales EDA & Revenue Analysis",
+      category: "Data & ML",
+      description: "Exploratory data analysis uncovering regional revenue breakdown, monthly sales trends, storage tier preferences, and payment method distributions across global Apple sales data.",
+      language: "Jupyter Notebook",
+      stack: ["Python", "Pandas", "Matplotlib", "Seaborn", "EDA"],
+      github: "https://github.com/Max-i26/iphone_sales_Analysis"
+    },
+    {
+      id: "web-scraping-usa",
+      name: "Web_Scrapping-USA_Companies-wiki-",
+      title: "USA Companies Wikipedia Scraping Pipeline",
+      category: "Data & ML",
+      description: "Automated HTML table extraction and data structuring pipeline scraping largest U.S. companies data from Wikipedia into clean analytical CSV datasets.",
+      language: "Jupyter Notebook",
+      stack: ["Python", "BeautifulSoup", "Pandas", "Web Scraping"],
+      github: "https://github.com/Max-i26/Web_Scrapping-USA_Companies-wiki-"
+    },
+    {
+      id: "clothnet",
+      name: "ClothNet",
+      title: "ClothNet — B2B E-Commerce Storefront",
+      category: "Full-Stack & Systems",
+      description: "Full-stack B2B apparel marketplace and online order management platform built with PHP and relational database backends.",
+      language: "PHP",
+      stack: ["PHP", "MySQL", "HTML/CSS", "JavaScript"],
+      github: "https://github.com/Max-i26/ClothNet"
+    },
+    {
+      id: "care-code",
+      name: "CARE-CODE",
+      title: "CARE-CODE & Health-Ministry Portals",
+      category: "Full-Stack & Systems",
+      description: "Centralized hospital and patient administration interfaces designed for managing clinical records, ward allocations, and care coordination.",
+      language: "HTML / JS",
+      stack: ["HTML5", "CSS3", "JavaScript"],
+      github: "https://github.com/Max-i26/CARE-CODE"
+    },
+    {
+      id: "smart-home-lighting",
+      name: "SmartHomeLightingSystem",
+      title: "Smart Home Lighting Preset CLI",
+      category: "Full-Stack & Systems",
+      description: "Modular Python CLI system for managing multi-room smart lighting states and customizable presets backed by persistent JSON configuration storage.",
+      language: "Python",
+      stack: ["Python", "JSON Persistence", "CLI Architecture"],
+      github: "https://github.com/Max-i26/SmartHomeLightingSystem"
     }
   ]
 };

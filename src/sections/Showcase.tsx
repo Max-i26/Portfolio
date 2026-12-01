@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react';
 import { Github, Sparkles } from 'lucide-react';
 import { portfolioData, ProjectItem } from '../data/portfolioData';
+import GitHubArchive from './GitHubArchive';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -240,7 +241,7 @@ const Showcase: React.FC = () => {
             <article key={item.id} className="flex flex-col items-center gap-5 sm:gap-6 min-w-0 w-full max-w-lg mx-auto">
               <div className="flex flex-col items-center gap-2">
                 <div className="text-xs tracking-[0.2em] sm:tracking-[0.3em] text-white/40 font-mono">
-                  [ 0{index + 1} / 0{projects.length} ]
+                  [ {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')} ]
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight uppercase leading-snug break-words">
                   {item.name}
@@ -308,6 +309,9 @@ const Showcase: React.FC = () => {
           ))}
         </div>
       </div>
+
+      {/* OTHER GITHUB PROJECTS ARCHIVE */}
+      <GitHubArchive />
     </section>
   );
 };
