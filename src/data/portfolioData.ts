@@ -161,16 +161,48 @@ export const portfolioData: PortfolioData = {
         tags: ["FastAPI", "Batch Processing", "Pytest (56 tests)", "ETL / Caching", "Data Integrity"]
       }
     ],
-    cvUrl: "/Harol_Maxilan_CV.pdf",
+    cvUrl: "/Cv/Harol_Maxilan_CV.pdf",
     cvName: "Harol_Maxilan_CV.pdf",
     resumes: [
       {
-        id: "harol-maxilan-cv",
-        name: "Harol Maxilan — Comprehensive CV",
-        description: "Unified technical CV combining Machine Learning, Deep Learning, Transformer NLP, Computer Vision, Data Engineering pipelines, and Academic Research.",
+        id: "general-cv",
+        name: "General CV",
+        description: "Comprehensive master CV spanning Data Engineering (Medallion lakehouse over 2.3M+ records), fine-tuned BERT NLP (0.88 Macro F1), and multi-agent LangGraph RAG systems.",
         fileName: "Harol_Maxilan_CV.pdf",
-        url: "/Harol_Maxilan_CV.pdf",
-        badge: "AI / ML & Data Science"
+        url: "/Cv/Harol_Maxilan_CV.pdf",
+        badge: "All-Rounder"
+      },
+      {
+        id: "ai-engineering-cv",
+        name: "AI Engineering CV",
+        description: "Focused on Agentic AI, multi-layer hybrid RAG (MeetingOS with 135/135 programmatic eval passes), LangGraph state orchestration, FAISS/BM25, and deterministic schema verification.",
+        fileName: "Harol_Maxilan_CV_AI_Engineering.pdf",
+        url: "/Cv/Harol_Maxilan_CV_AI_Engineering.pdf",
+        badge: "Agentic AI & RAG"
+      },
+      {
+        id: "machine-learning-cv",
+        name: "Machine Learning CV",
+        description: "Focused on supervised & deep learning models, transformer fine-tuning (BERT/DistilBERT with +24% minority-class recall), CNN facial emotion recognition, SMOTE, and MLflow.",
+        fileName: "Harol_Maxilan_CV_Machine_Learning.pdf",
+        url: "/Cv/Harol_Maxilan_CV_Machine_Learning.pdf",
+        badge: "ML & Deep Learning"
+      },
+      {
+        id: "data-engineering-cv",
+        name: "Data Engineering CV",
+        description: "Focused on Bronze–Silver–Gold Medallion lakehouse ETL (2.3M+ transactions with automated data-quality quarantine), Star/Snowflake schemas, batch F1 telemetry pipelines, and Pytest auditing.",
+        fileName: "Harol_Maxilan_CV_Data_Engineering.pdf",
+        url: "/Cv/Harol_Maxilan_CV_Data_Engineering.pdf",
+        badge: "ETL & Lakehouse"
+      },
+      {
+        id: "computer-vision-cv",
+        name: "Computer Vision & AI CV",
+        description: "Focused on real-time CNN facial emotion detection (87.4% validation accuracy, <25ms latency), MediaPipe/OpenCV 21-landmark hand gesture HCI at 30+ FPS, and spatial tracking.",
+        fileName: "Harol_Maxilan_CV_Computer_Vision_AI.pdf",
+        url: "/Cv/Harol_Maxilan_CV_Computer_Vision_AI.pdf",
+        badge: "Vision & Real-Time"
       }
     ],
   },

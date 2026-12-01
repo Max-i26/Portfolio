@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, FileText, ArrowRight, Sparkles, Terminal } from 'lucide-react';
+import { ChevronDown, FileText, ArrowRight, Sparkles, Terminal, Download } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 const getAssetPath = (path: string) => {
@@ -13,6 +13,25 @@ const getAssetPath = (path: string) => {
 const Hero: React.FC = () => {
   const { personal, socials } = portfolioData;
   const [currentKeywordIndex, setCurrentKeywordIndex] = useState(0);
+  const [isCvMenuOpen, setIsCvMenuOpen] = useState(false);
+  const cvMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (cvMenuRef.current && !cvMenuRef.current.contains(event.target as Node)) {
+        setIsCvMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsCvMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   useEffect(() => {
     if (!personal.rotatingKeywords.length) return;
@@ -119,16 +138,62 @@ const Hero: React.FC = () => {
             <ArrowRight className="w-4 h-4" />
           </a>
 
-          <a
-            href={getAssetPath(personal.cvUrl || "/Harol_Maxilan_CV.pdf")}
-            target="_blank"
-            rel="noopener noreferrer"
-            download="Harol_Maxilan_CV.pdf"
-            className="btn-shine inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-white/20 text-white/90 font-bold text-sm sm:text-base bg-white/5 hover:bg-white hover:text-zinc-950 transition-all duration-300"
-          >
-            <FileText className="w-4 h-4 text-moonstone" />
-            Download CV
-          </a>
+          <div className="relative" ref={cvMenuRef}>
+            <button
+              type="button"
+              onClick={() => setIsCvMenuOpen((prev) => !prev)}
+              aria-expanded={isCvMenuOpen}
+              className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-white/20 text-white/90 font-bold text-sm sm:text-base bg-white/5 hover:bg-white hover:text-zinc-950 transition-all duration-300 cursor-pointer"
+            >
+              <FileText className="w-4 h-4 text-moonstone" />
+              Download CV
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-200 ${isCvMenuOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            <AnimatePresence>
+              {isCvMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute left-0 sm:left-1/2 sm:-translate-x-1/2 mt-3 w-full sm:w-80 rounded-2xl bg-[#070d18]/95 backdrop-blur-2xl border border-moonstone/25 shadow-[0_20px_50px_rgba(0,0,0,0.75)] p-2 z-50 text-left"
+                >
+                  <div className="px-3 py-2 border-b border-white/10 mb-1 flex items-center justify-between">
+                    <span className="text-[11px] font-mono uppercase tracking-widest text-moonstone">
+                      Select CV to Download
+                    </span>
+                    <span className="text-[10px] font-mono text-white/40">
+                      {personal.resumes.length} PDFs
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    {personal.resumes.map((resume) => (
+                      <a
+                        key={resume.id}
+                        href={getAssetPath(resume.url)}
+                        download={resume.fileName}
+                        onClick={() => setIsCvMenuOpen(false)}
+                        className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 transition-colors group"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-xs sm:text-sm font-semibold text-white group-hover:text-moonstone transition-colors truncate">
+                            {resume.name}
+                          </p>
+                          <p className="text-[11px] font-mono text-white/45 truncate">
+                            {resume.badge}
+                          </p>
+                        </div>
+                        <Download className="w-4 h-4 text-moonstone/70 group-hover:text-moonstone shrink-0" />
+                      </a>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
           <a
             href={socials.github}

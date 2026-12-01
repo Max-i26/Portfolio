@@ -1,6 +1,6 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { GraduationCap, Brain, Database, LineChart, Sparkles, FileText, Download } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { GraduationCap, Brain, Database, LineChart, Sparkles, FileText, Download, ExternalLink, CheckCircle2 } from 'lucide-react';
 // Profile photo path from src/assets/images
 import profilePhoto from '../assets/images/profile-photo.jpg';
 import { portfolioData } from '../data/portfolioData';
@@ -14,6 +14,11 @@ const getAssetPath = (path: string) => {
 
 const About: React.FC = () => {
   const { personal, techStack } = portfolioData;
+  const [selectedCvId, setSelectedCvId] = useState<string>(
+    personal.resumes?.[0]?.id || 'general-cv'
+  );
+  const selectedResume =
+    personal.resumes?.find((r) => r.id === selectedCvId) || personal.resumes?.[0];
 
   const revealVariants = {
     hidden: { opacity: 0, y: 30 },
@@ -230,9 +235,10 @@ const About: React.FC = () => {
         </motion.div>
       )}
 
-      {/* Curriculum Vitae Card */}
-      {personal.cvUrl && (
+      {/* Curriculum Vitae Selector & Download Card */}
+      {personal.resumes && personal.resumes.length > 0 && selectedResume && (
         <motion.div
+          id="cv-section"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
@@ -247,46 +253,94 @@ const About: React.FC = () => {
               </h3>
             </div>
             <span className="text-xs text-white/30 tracking-widest uppercase font-mono hidden sm:inline-block">
-              / DOWNLOAD
+              / SELECT TRACK &amp; DOWNLOAD ({personal.resumes.length})
             </span>
           </div>
 
-          <div className="glass-card p-6 sm:p-8 rounded-2xl border border-white/10 hover:border-moonstone/40 transition-all duration-300 relative overflow-hidden group">
-            <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-moonstone/40 to-transparent group-hover:via-moonstone transition-all duration-500" />
-            
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-moonstone-dim border border-moonstone-border/30 flex items-center justify-center text-moonstone shrink-0 group-hover:scale-105 transition-transform">
-                  <FileText className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-3 mb-1.5 flex-wrap">
-                    <h4 className="text-xl font-bold text-white group-hover:text-moonstone transition-colors font-poppins">
-                      Harol Maxilan — Curriculum Vitae
-                    </h4>
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-moonstone">
-                      AI/ML & Data Science
-                    </span>
-                  </div>
-                  <p className="text-sm text-white/70 leading-relaxed max-w-2xl">
-                    Unified technical CV covering Machine Learning, Deep Learning, Transformer NLP pipelines, Computer Vision, Data Engineering, and Academic Research.
-                  </p>
-                </div>
-              </div>
+          <div className="glass-card p-6 sm:p-8 rounded-2xl border border-white/10 hover:border-moonstone/40 transition-all duration-300 relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-moonstone/40 to-transparent" />
 
-              <div className="flex items-center gap-3 shrink-0">
-                <a
-                  href={getAssetPath(personal.cvUrl)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download="Harol_Maxilan_CV.pdf"
-                  className="btn-shine inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-moonstone text-zinc-950 font-bold text-sm bg-moonstone hover:bg-white transition-all duration-300 shadow-[0_0_15px_rgba(224,231,255,0.2)]"
-                >
-                  <Download className="w-4 h-4" />
-                  Download CV
-                </a>
+            {/* CV Role Selector Pills */}
+            <div className="mb-6 pb-6 border-b border-white/10">
+              <p className="text-xs font-mono uppercase tracking-widest text-white/50 mb-3">
+                Choose a tailored CV track:
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                {personal.resumes.map((resume) => {
+                  const isSelected = resume.id === selectedResume.id;
+                  return (
+                    <button
+                      key={resume.id}
+                      type="button"
+                      onClick={() => setSelectedCvId(resume.id)}
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-300 border cursor-pointer ${
+                        isSelected
+                          ? 'bg-moonstone text-zinc-950 border-moonstone font-bold shadow-[0_0_20px_rgba(224,231,255,0.25)]'
+                          : 'bg-white/5 text-white/75 border-white/10 hover:border-moonstone/40 hover:text-white'
+                      }`}
+                    >
+                      {isSelected && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
+                      <span>{resume.name}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
+
+            {/* Selected CV Details & Download Actions */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selectedResume.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-moonstone-dim border border-moonstone-border/30 flex items-center justify-center text-moonstone shrink-0">
+                    <FileText className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-3 mb-1.5 flex-wrap">
+                      <h4 className="text-lg sm:text-xl font-bold text-white font-poppins">
+                        {selectedResume.name}
+                      </h4>
+                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-moonstone">
+                        {selectedResume.badge}
+                      </span>
+                    </div>
+                    <p className="text-sm text-white/70 leading-relaxed max-w-2xl mb-2">
+                      {selectedResume.description}
+                    </p>
+                    <p className="text-[11px] font-mono text-white/40">
+                      File: {selectedResume.fileName}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                  <a
+                    href={getAssetPath(selectedResume.url)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-white/20 text-white/90 font-semibold text-sm bg-white/5 hover:bg-white/15 hover:border-moonstone/40 transition-all duration-300"
+                  >
+                    <ExternalLink className="w-4 h-4 text-moonstone" />
+                    Preview PDF
+                  </a>
+
+                  <a
+                    href={getAssetPath(selectedResume.url)}
+                    download={selectedResume.fileName}
+                    className="btn-shine inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-moonstone text-zinc-950 font-bold text-sm bg-moonstone hover:bg-white transition-all duration-300 shadow-[0_0_15px_rgba(224,231,255,0.2)]"
+                  >
+                    <Download className="w-4 h-4" />
+                    Download {selectedResume.name}
+                  </a>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </motion.div>
       )}
