@@ -14,7 +14,7 @@ This portfolio showcases my engineering work across **Agentic AI & Hybrid RAG**,
 * **About & CV Hub** — Educational foundation at Sabaragamuwa University of Sri Lanka (B.Sc. Hons in Data Science, 2028), core engineering focus areas, and an interactive **Tailored CV Track Selector** (`General`, `AI Engineering`, `Machine Learning`, `Data Engineering`, `Computer Vision & AI`) with instant PDF preview and download.
 * **Technical Arsenal** — Comprehensive skill mapping across Agentic AI/RAG, ML/Deep Learning, Computer Vision, Data Visualization, and AWS Cloud & Data Engineering.
 * **Leadership & Hackathon Honors** — Community roles (`AWS Logistics & Operations Lead`, `IEEE INSL Ambassador`, mentorship, athletics captaincy) alongside 6 hackathon honors (`Nexora 3rd Place`, `Lead Spring SLIIT Finalist`, `CIPHER 2.0`, `J'PuraXtreme 3.0`, `CodeRally 7.0`, `Code Arena`).
-* **Featured Showcase** — 10 flagship systems including **Catalist — MeetingOS**, **Academic-Agent**, **AWS Customer Churn Prediction**, **CareerCompass AI**, **NEXLAB**, **F1 Super Intelligence System**, **BEE Hand Gesture HCI**, **Image & NLP Emotion Detection**, and **Friday AutoML**.
+* **Featured Showcase** — 11 flagship systems including **PixelBox Studio**, **Catalist — MeetingOS**, **Academic-Agent**, **AWS Customer Churn Prediction**, **CareerCompass AI**, **NEXLAB**, **F1 Super Intelligence System**, **BEE Hand Gesture HCI**, **Image & NLP Emotion Detection**, and **Friday AutoML**.
 * **Other GitHub Projects Archive** — Filterable open-source archive (`All`, `AI & Agents`, `Computer Vision`, `Data & ML`, `Full-Stack & Systems`) indexing 14 additional GitHub repositories.
 * **Contact & Connect** — Direct communication channels for LinkedIn, GitHub, and email.
 

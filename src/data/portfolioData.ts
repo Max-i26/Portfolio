@@ -331,6 +331,21 @@ export const portfolioData: PortfolioData = {
   projects: [
     {
       id: 1,
+      name: "PixelBox Studio",
+      tagline: "Perceptual CIELAB K-Means Color Clustering & WebGL Engine",
+      description: "Full-stack computer vision portal built with FastAPI and OpenCV that transforms any image into crisp, color-clustered pixel boxes using perceptual CIELAB K-Means clustering, alongside a zero-dependency WebGL 3D procedural point-line renderer.",
+      stack: ["Python", "FastAPI", "OpenCV", "NumPy", "Pillow", "CIELAB K-Means", "WebGL", "SVG"],
+      image: "/images/pixelbox-studio.png",
+      github: "https://github.com/Max-i26/PixelBox-Studio",
+      live: null,
+      keyHighlights: [
+        "Perceptual CIELAB K-Means clustering (6–64 clusters) across 32–200 area-averaged horizontal pixel boxes (cv2.INTER_AREA)",
+        "4 box styles (Crisp, Merged Clusters, Rounded, 3D Blocks) with interactive coordinate inspection, cluster isolation & split compare",
+        "Zero-dependency exports to standalone offline HTML (~14–40 KB), high-res PNG, and cluster-grouped vector SVG"
+      ]
+    },
+    {
+      id: 2,
       name: "Catalist — MeetingOS",
       tagline: "Evidence-Grounded Agentic Meeting Intelligence",
       description: "Autonomous meeting intelligence engine engineered for the Catalist Agentic AI assessment to retrieve, synthesize, and audit historical decisions across 138 multi-team meeting transcripts (48,148 speaker turns) with zero cross-team leakage.",
@@ -345,7 +360,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 2,
+      id: 3,
       name: "Academic-Agent",
       tagline: "Locally Hosted Grounded Academic RAG & Citation System",
       description: "Locally hosted, domain-specific AI agent transforming university lecture PDFs into an interactive academic knowledge assistant with layout-aware parsing, hybrid RRF retrieval, and strict policy-verified page-level citations.",
@@ -360,7 +375,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 3,
+      id: 4,
       name: "AWS Customer Churn Prediction",
       tagline: "End-to-End Cloud Data Science & Retention Analytics Pipeline",
       description: "Serverless AWS cloud data pipeline and predictive churn modeling solution analyzing 7,043 telecom customer records to identify attrition drivers, score at-risk accounts, and deliver actionable Athena SQL retention insights.",
@@ -375,7 +390,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 4,
+      id: 5,
       name: "CareerCompass AI",
       tagline: "Multi-Agent AI Career Coaching & Skill Gap Analysis System",
       description: "Developed an autonomous multi-agent career navigation platform utilizing LLMs and NLP to analyze resumes, identify industry skill gaps, conduct interactive mock interviews, and dynamically generate personalized learning roadmaps.",
@@ -390,7 +405,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 5,
+      id: 6,
       name: "NEXLAB",
       tagline: "Intelligent University Resource Allocation & Predictive Analytics",
       description: "Developed a smart university resource management system that automates lab and equipment bookings using priority-based allocation, conflict resolution, and predictive demand analytics.",
@@ -405,7 +420,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 6,
+      id: 7,
       name: "F1 Super Intelligence System",
       tagline: "Data Analytics & Precomputation Pipeline",
       description: "Developed a batch-processing pipeline to aggregate and cache Formula 1 telemetry datasets, supporting sub-second rendering for interactive analytical dashboards.",
@@ -420,7 +435,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 7,
+      id: 8,
       name: "Image-Based Emotion Detection",
       tagline: "Computer Vision & Deep Learning Emotion Recognition",
       description: "Developed a computer vision-based emotion recognition system utilizing OpenCV for facial image processing and deep learning models to recognize multiple human emotional expressions.",
@@ -435,7 +450,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 8,
+      id: 9,
       name: "BEE — Hand Gesture-Controlled System Interface",
       tagline: "Touchless Human-Computer Interaction & Real-Time Computer Vision",
       description: "Built a touchless human-computer interaction (HCI) interface using MediaPipe Hands and OpenCV, tracking 21 3D hand landmarks from live webcam streams at 30+ FPS with <20ms latency to control desktop navigation and application workflows.",
@@ -450,7 +465,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 9,
+      id: 10,
       name: "Friday",
       tagline: "Automated Machine Learning Pipeline",
       description: "Developed an automated machine learning pipeline with a FastAPI backend to support data-driven predictive modelling, automated preprocessing, and generative insights.",
@@ -465,7 +480,7 @@ export const portfolioData: PortfolioData = {
       ]
     },
     {
-      id: 10,
+      id: 11,
       name: "NLP-Based Emotion Detection Pipeline",
       tagline: "Transformer Architectures & Imbalance Handling",
       description: "Developed an end-to-end NLP pipeline for text classification, implementing a baseline TF-IDF + Logistic Regression model alongside advanced transformer architectures (BERT, DistilBERT).",
